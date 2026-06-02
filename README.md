@@ -1,0 +1,124 @@
+# Prism: Private Relational Data Synthesis with Language Models
+
+This repository contains the codebase for our research on differentially private (DP) relational data synthesis using large language models (LLMs).
+
+**Paper:** [Prism: Private Relational Data Synthesis with Language Models](https://dl.acm.org/doi/abs/10.1145/3802102) (SIGMOD 2026)
+
+---
+
+## Abstract
+
+Organizations increasingly rely on relational data containing sensitive personal information for downstream tasks. A common approach is to release synthetic data as a privacy-preserving substitute, typically by learning a generative model and sampling from it. Differential privacy (DP) provides a formal guarantee of data privacy, and existing data synthesis systems aim to balance its inherent trade-off between data privacy and task utility. The advent of pretrained large language models (LLMs) has reshaped this trade-off landscape: on the utility side, LLMs possess stronger representational capabilities and encode extensive prior knowledge that does not consume the privacy budget, leading to improved task utility; on the other hand, enforcing differential privacy for LLM-based relational data synthesis introduces new technical challenges.
+
+We present Prism, an end-to-end framework for differentially private relational data synthesis using LLMs. Instead of perturbing model gradients, Prism privatizes the knowledge transfer from an ensemble of teacher LLMs to a student LLM as the generative model through differentially private output aggregation. We introduce three key innovations in the aggregation mechanism to address LLM-specific challenges, including 1) token pruning with tries to minimize teacher queries and hence the privacy cost; 2) a data-dependent DP mechanism that adaptively scales noise for efficient budget use; and 3) probabilistic sampling with threshold filtering to reduce bias and preserve diversity. Extensive empirical results across ten experiments show that Prism achieves substantially higher predictive utility than seven state-of-the-art methods under the same privacy budget.
+
+---
+
+## System Overview
+
+![System Overview](./figures/overview.png)
+
+---
+
+## Setup
+
+We use `conda` for dependency management. Run:
+
+```bash
+conda env create -f environment.yml
+conda activate Prism
+```
+
+---
+
+## Data Preparation
+
+Original data is located in:
+
+```
+./test_data
+```
+
+Set data path and metadata in:
+
+```
+./metadata.py
+```
+
+We provide a sample dataset `adult_100.csv`.
+
+---
+
+## Training and Generation
+
+Use the bash script to run the pipeline:
+
+```bash
+bash run.bash
+```
+
+Set up your own parameters:
+
+```
+num_teachers=1000
+dataset_name=adult
+teacher_epochs=300
+student_epochs=300
+min_noise_multiplier=80
+max_noise_multiplier=130
+```
+
+---
+
+## Results
+
+Synthetic data is generated at:
+
+```
+./exp/{dataset_name}/{model_name}_teacher{teacher_number}_teacherEpochs{teacher_epochs}/data/{dataset_name}_syn.csv
+```
+
+Each run outputs synthesized datasets under the experiment directory based on your configuration.
+
+---
+
+## Project Structure
+
+```
+Prism/
+├── test_data/                  # Original dataset
+├── metadata.py                 # Metadata setup
+├── fine-tune.py                # Fine-tuning student model
+├── train.py                    # Training teacher models
+├── trienode.py                 # Build trie
+├── sample.py                   # Sample generation pipeline
+├── prism.py                    # Main logic
+├── privacy_accounting.py       # DP accounting logic
+├── run.bash                    # Shell script for complete run
+├── environment.yml             # Conda environment spec
+└── README.md                   # Project readme
+```
+
+## Citation
+
+If you find this work useful, please cite our paper ([ACM DL](https://dl.acm.org/doi/abs/10.1145/3802102)):
+
+```bibtex
+@article{guan2026prism,
+  author    = {Guan, Guohui and Ge, Chang},
+  title     = {Prism: Private Relational Data Synthesis with Language Models},
+  journal   = {Proceedings of the ACM on Management of Data},
+  volume    = {4},
+  number    = {3},
+  articleno = {225},
+  year      = {2026},
+  doi       = {10.1145/3802102},
+  url       = {https://dl.acm.org/doi/abs/10.1145/3802102}
+}
+```
+
+---
+
+## Acknowledgments
+
+Thanks to [dp-transformers](https://github.com/microsoft/dp-transformers) for foundational resources and ideas adapted into this work.
