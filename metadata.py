@@ -71,6 +71,21 @@ def _get_dc_string(data):
         )
     return dc_string
 
+def _get_targets(data):
+    target_attrs = []
+    pos_values = []
+    if "adult" in data:
+        target_attrs = [
+            'income', 'sex', 'maritalstatus', 'education', 'age', 'workclass', 'educationnum',
+            'occupation', 'relationship', 'race', 'capitalgain', 'capitalloss', 'hoursperweek', 'nativecountry'
+        ]
+        pos_values = [
+            ['<=50k'], ['male'], ['married-civ-spouse'], ['hs-grad', 'some-college'], [40, 100], ['private'], [9, 10],
+            ['prof-specialty', 'craft-repair', 'exec-managerial', 'admin-clerical'], ['husband'], ['white'],
+            [0, 1000], [0, 1000], [40, 40], ['united-states']
+        ]
+    return target_attrs, pos_values
+
 def _get_original_data(dataset_name):
     path =  ""
     if "adult_100" in dataset_name:

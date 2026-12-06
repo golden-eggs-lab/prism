@@ -92,6 +92,16 @@ Each run outputs synthesized datasets under the experiment directory based on yo
 
 ---
 
+## Evaluation
+
+`evaluate.py` trains 9 classifiers on the synthetic data, tests them on the real data, and reports F1, accuracy, recall, precision, AUROC, and AUPRC (Section 7.1 of the paper):
+
+```bash
+python evaluate.py --dataset_name adult --syn prism:<path to adult_syn.csv> true:data/adult.csv
+```
+
+---
+
 ## Project Structure
 
 ```
@@ -99,6 +109,7 @@ Prism/
 ├── data/                       # Datasets used in the paper
 ├── test_data/                  # Sample dataset
 ├── metadata.py                 # Metadata setup
+├── evaluate.py                 # Evaluation
 ├── fine-tune.py                # Fine-tuning student model
 ├── train.py                    # Training teacher models
 ├── trienode.py                 # Build trie
