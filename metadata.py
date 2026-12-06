@@ -8,6 +8,22 @@ def _get_order(data):
             'maritalstatus', 'occupation', 'relationship', 'race', 'sex', 
             'capitalgain', 'capitalloss', 'hoursperweek', 'nativecountry', 'income'
         ]
+    elif "abalone" in data:
+        order = [
+            'sex', 'length', 'diameter', 'height', 'whole_weight', 'shucked_weight', 'viscera_weight', 'shell_weight', 'rings'
+        ]
+    elif "tax" in data:
+        order = [
+            'Gender', 'AreaCode', 'State', 'MaritalStatus', 'HasChild', 'Salary', 'Rate', 'SingleExemp', 'MarriedExemp', 'ChildExemp'
+        ]
+    elif "cardio" in data:
+        order = [
+            'age', 'gender', 'height', 'weight', 'ap_hi', 'ap_lo', 'cholesterol', 'gluc', 'smoke', 'alco', 'active', 'cardio'
+        ]
+    elif "diabetes" in data:
+        order = [
+            'Diabetes', 'HighBP', 'HighChol', 'CholCheck', 'BMI', 'Smoker', 'Stroke', 'HeartDiseaseorAttack', 'PhysActivity', 'Fruits', 'Veggies', 'HvyAlcoholConsump', 'AnyHealthcare', 'NoDocbcCost', 'GenHlth', 'MentHlth', 'PhysHlth', 'DiffWalk', 'Sex', 'Age', 'Education', 'Income'
+        ]
     return order
 
 
@@ -32,6 +48,8 @@ def _get_dc_string(data):
 
 def _get_original_data(dataset_name):
     path =  ""
-    if "adult" in dataset_name:
+    if "adult_100" in dataset_name:
         path = "test_data/adult_100.csv"
+    elif dataset_name in ("abalone", "tax", "adult", "cardio", "diabetes"):
+        path = f"data/{dataset_name}.csv"
     return path

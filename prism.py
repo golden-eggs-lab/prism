@@ -669,8 +669,8 @@ class Prism:
         trie_enforced=True,
         data_dependent=True,
         mapping_method="linear",
-        min_noise_multiplier=70,
-        max_noise_multiplier=110,
+        min_noise_multiplier=80,
+        max_noise_multiplier=130,
         kamino=False,
         max_vote=False,
     ):

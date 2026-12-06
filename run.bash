@@ -1,5 +1,5 @@
 num_teachers=1
-dataset_name=adult
+dataset_name=adult_100
 teacher_epochs=1
 student_epochs=50
 min_noise_multiplier=10

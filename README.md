@@ -33,19 +33,23 @@ conda activate Prism
 
 ## Data Preparation
 
-Original data is located in:
+The five datasets used in the paper are located in `./data`:
 
-```
-./test_data
-```
+| Dataset | File | Rows |
+|---|---|---|
+| Abalone | `data/abalone.csv` | 4,177 |
+| Tax | `data/tax.csv` | 29,999 |
+| Adult | `data/adult.csv` | 32,561 |
+| Cardio | `data/cardio.csv` | 70,000 |
+| Diabetes | `data/diabetes.csv` | 236,378 |
 
-Set data path and metadata in:
+Select a dataset with `dataset_name` (`abalone`, `tax`, `adult`, `cardio`, or `diabetes`). A 100-row sample of Adult, `test_data/adult_100.csv` (`dataset_name=adult_100`), is used by `run.bash` for a quick test.
+
+Data paths and metadata are set in:
 
 ```
 ./metadata.py
 ```
-
-We provide a sample dataset `adult_100.csv`.
 
 ---
 
@@ -60,7 +64,7 @@ bash run.bash
 Set up your own parameters:
 
 ```
-num_teachers=1000
+num_teachers=1800
 dataset_name=adult
 teacher_epochs=300
 student_epochs=300

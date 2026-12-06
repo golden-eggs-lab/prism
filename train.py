@@ -13,7 +13,7 @@ if __name__ == '__main__':
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--teacher_epochs", type=int, default=300)
-    parser.add_argument("--num_teachers", type=int, default=1000)
+    parser.add_argument("--num_teachers", type=int, default=1800)
     parser.add_argument("--dataset_name", type=str, default="adult")
     
     args = parser.parse_args()

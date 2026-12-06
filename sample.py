@@ -11,10 +11,10 @@ if __name__ == '__main__':
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--teacher_epochs", type=int, default=300)
-    parser.add_argument("--num_teachers", type=int, default=1000)
+    parser.add_argument("--num_teachers", type=int, default=1800)
     parser.add_argument("--dataset_name", type=str, default="adult")
-    parser.add_argument("--min_noise_multiplier", type=float, default=70.0)
-    parser.add_argument("--max_noise_multiplier", type=float, default=110.0)
+    parser.add_argument("--min_noise_multiplier", type=float, default=80.0)
+    parser.add_argument("--max_noise_multiplier", type=float, default=130.0)
     parser.add_argument("--mapping_method", type=str, default="linear")
     parser.add_argument("--target_epsilon", type=float, default=6.8)
     args = parser.parse_args()
