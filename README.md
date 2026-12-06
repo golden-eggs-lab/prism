@@ -20,6 +20,12 @@ We present Prism, an end-to-end framework for differentially private relational 
 
 ---
 
+## Hardware Requirements
+
+Prism requires NVIDIA GPUs with CUDA. The experiments in the paper were run on 8 NVIDIA A100 GPUs.
+
+---
+
 ## Setup
 
 We use `conda` for dependency management. Run:
