@@ -96,7 +96,8 @@ Each run outputs synthesized datasets under the experiment directory based on yo
 
 ```
 Prism/
-├── test_data/                  # Original dataset
+├── data/                       # Datasets used in the paper
+├── test_data/                  # Sample dataset
 ├── metadata.py                 # Metadata setup
 ├── fine-tune.py                # Fine-tuning student model
 ├── train.py                    # Training teacher models
